@@ -178,7 +178,7 @@ input[type=color] { padding: .1rem; height: 3rem; width: 3.3rem; border-radius: 
 .delivery p:not(.kicker) { margin-top: 1rem; }
 .delivery strong { color: white; }
 .pipeline-links { display: grid; justify-items: center; gap: 1rem; text-align: center; }
-.pipeline-links img { max-width: 100%; height: auto; }
+.pipeline-links img { max-width: 100%; }
 .pipeline-links .button { background: var(--mint); color: var(--ink); }
 .questions { align-items: start; grid-template-columns: 1fr 1.6fr; }
 #uat p + p { margin-top: 1rem; }

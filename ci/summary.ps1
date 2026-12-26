@@ -16,8 +16,11 @@ $summary = @(
     ''
     '## Playwright and axe'
     ''
-    if (Test-Path "$reports/browser.xml") {
-        $suites = ([xml](Get-Content "$reports/browser.xml" -Raw)).testsuites.testsuite
+    $browserReports = Get-ChildItem $reports -Filter browser.xml -File -Recurse
+    if ($browserReports) {
+        $suites = foreach ($report in $browserReports) {
+            ([xml](Get-Content $report.FullName -Raw)).testsuites.testsuite
+        }
         '| Browser | Passed | Failed | Skipped | Total |'
         '| --- | ---: | ---: | ---: | ---: |'
         foreach ($group in ($suites | Group-Object hostname)) {

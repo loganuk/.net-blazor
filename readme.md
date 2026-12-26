@@ -31,9 +31,9 @@ Each run replaces `artifacts/publish` and `artifacts/reports`. Omit `-InstallBro
 
 | Mode | Checks |
 | --- | --- |
-| Both | Locked NuGet restore, npm ci, .NET format and analyzers, Oxlint, Release build, xUnit, bUnit, Cobertura coverage, static publish and axe WCAG A/AA scans |
-| Main | Desktop and mobile Chromium, keyboard journeys, viewport, release demo, contrast lab and FAQ |
-| Weekly | The same journeys in Firefox and WebKit, three Lighthouse audits and Lychee link checks |
+| Both | Locked NuGet restore, npm ci, .NET format and analyzers, Oxlint, Release build, xUnit, bUnit, Cobertura coverage and static publish |
+| Both | Playwright journeys and axe WCAG A/AA scans on desktop and mobile Chromium, Firefox and WebKit (Safari's engine, not Safari itself) |
+| Weekly only | Three Lighthouse audits and Lychee link checks |
 
 Build warnings, failed tests, serious/critical axe violations and broken test tooling fail CI. Lower-severity axe findings are logged. Broken links and Lighthouse targets are advisory: 90 performance/SEO and 95 accessibility/best practices. Automated checks do not replace keyboard, zoom and screen-reader reviews.
 
@@ -41,7 +41,10 @@ See `artifacts/reports/summary.md` and the CI job summary for results. The `qual
 
 ## GitHub Actions and Cloudflare Pages
 
-[The workflow](.github/workflows/main.yml) checks only pushes to `main` (including merges) for deployment. Test branches and pull requests do not trigger it. Mondays at 03:37 UTC and **Run workflow** run weekly checks only. No deployment credentials are passed to the checks.
+- [CI/CD - Test & Deploy](.github/workflows/main.yml) runs on pushes to `main` (including merges). All four browser profiles must pass before deployment. Branch pushes outside `main` and pull requests do not trigger it.
+- [Weekly - Extended Quality Checks](.github/workflows/weekly.yml) runs Mondays at 03:37 UTC without deploying. To run it now, open [Weekly in GitHub Actions](https://github.com/loganuk/.net-blazor/actions/workflows/weekly.yml), select **Run workflow**, choose `main` and confirm. Re-running a push does not start weekly audits.
+
+Both call [shared checks](.github/workflows/checks.yml) without deployment credentials. Expand **Build and test** to see the browser and accessibility steps. GitHub stores separate Chromium, Firefox and WebKit reports in `quality-reports`.
 
 Before the first push to `main`:
 

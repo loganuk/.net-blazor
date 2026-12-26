@@ -1,57 +1,23 @@
-name: Proofline quality and Pages
+name: CI/CD - Test & Deploy
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '37 3 * * 1'
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: proofline-${{ github.event_name }}-${{ github.ref }}
+  group: proofline-release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   checks:
-    name: ${{ github.event_name == 'push' && 'Release checks' || 'Weekly checks' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-dotnet@v5
-        with:
-          global-json-file: global.json
-          cache: true
-          cache-dependency-path: '**/packages.lock.json'
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: package.json
-          cache: npm
-      - name: Lint, test, publish and check the production build
-        shell: pwsh
-        run: ./ci/verify.ps1 -InstallBrowsers -Weekly:$($env:GITHUB_EVENT_NAME -ne 'push')
-      - name: Test results, coverage and diagnostics
-        if: ${{ !cancelled() && hashFiles('artifacts/reports/summary.md') != '' }}
-        uses: actions/upload-artifact@v6
-        with:
-          name: quality-reports
-          path: artifacts/reports/
-          retention-days: 7
-      - name: Preserve the tested site
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v6
-        with:
-          name: tested-site
-          path: artifacts/publish/wwwroot/
-          if-no-files-found: error
-          retention-days: 1
+    name: Release
+    uses: ./.github/workflows/checks.yml
 
   deploy:
+    name: Deploy to Cloudflare Pages
     needs: checks
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

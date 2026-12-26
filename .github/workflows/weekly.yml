@@ -1,0 +1,20 @@
+name: Weekly - Extended Quality Checks
+
+on:
+  schedule:
+    - cron: '37 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proofline-weekly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: Weekly
+    uses: ./.github/workflows/checks.yml
+    with:
+      weekly: true

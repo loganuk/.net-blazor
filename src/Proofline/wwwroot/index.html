@@ -140,13 +140,13 @@
         <div>
             <p class="kicker">Proofline on GitHub Actions</p>
             <h2 id="delivery-title">How we ship this site</h2>
-            <p><strong>On push to <code>main</code>:</strong> Restore locked dependencies, build, run .NET tests and check the published site with Chromium and axe.</p>
+            <p><strong>On push to <code>main</code>:</strong> Build, run .NET tests and check the published site with Chromium, Firefox, WebKit and axe.</p>
             <p><strong>On success:</strong> Deploy that same build to Cloudflare Pages. Verify the live commit ID.</p>
-            <p><strong>Weekly:</strong> Run Firefox, WebKit, Lighthouse and Lychee.</p>
+            <p><strong>Weekly or on demand:</strong> Repeat the checks and add Lighthouse and Lychee. No deployment.</p>
         </div>
         <div class="pipeline-links">
             <img src="https://github.com/loganuk/.net-blazor/actions/workflows/main.yml/badge.svg?branch=main&amp;event=push"
-                 alt="GitHub Actions status for pushes to main" width="224" height="20" loading="lazy" />
+                 alt="GitHub Actions status for pushes to main" height="20" loading="lazy" />
             <a class="button" href="https://github.com/loganuk/.net-blazor/actions">View pipeline runs <span aria-hidden="true">&#8599;</span></a>
             <a href="https://github.com/loganuk/.net-blazor">View source code</a>
         </div>

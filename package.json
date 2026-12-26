@@ -5,8 +5,8 @@
   "scripts": {
     "lint": "oxlint --deny-warnings tests/browser playwright.config.mjs .lighthouserc.cjs",
     "serve": "serve artifacts/publish/wwwroot --single --listen tcp://127.0.0.1:4273 --no-port-switching --no-clipboard --no-request-logging",
-    "test:e2e": "playwright test --project=desktop --project=mobile",
-    "test:weekly": "playwright test --project=firefox --project=webkit",
+    "install:browsers": "playwright install --only-shell chromium firefox webkit",
+    "test:e2e": "playwright test",
     "test:lighthouse": "lhci autorun --failOnUploadFailure"
   },
   "devDependencies": {

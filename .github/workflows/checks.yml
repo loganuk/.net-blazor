@@ -1,0 +1,85 @@
+name: Shared quality checks
+
+on:
+  workflow_call:
+    inputs:
+      weekly:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: package.json
+          cache: npm
+      - name: Restore, lint and build
+        shell: pwsh
+        run: ./ci/verify.ps1 -Stage Build
+      - name: Unit and component tests (xUnit, bUnit and coverage)
+        shell: pwsh
+        run: ./ci/verify.ps1 -Stage Test
+      - name: Publish and validate the Blazor site
+        id: publish
+        shell: pwsh
+        run: ./ci/verify.ps1 -Stage Publish
+      - name: Install Playwright browsers
+        id: browsers
+        run: npm run install:browsers -- --with-deps
+      - name: Chromium desktop and mobile - Playwright and axe accessibility
+        run: npm run test:e2e -- --project=desktop --project=mobile
+        env:
+          PLAYWRIGHT_REPORT_DIR: artifacts/reports/chromium
+      - name: Firefox - Playwright and axe accessibility
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: npm run test:e2e -- --project=firefox
+        env:
+          PLAYWRIGHT_REPORT_DIR: artifacts/reports/firefox
+      - name: WebKit (Safari engine) - Playwright and axe accessibility
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: npm run test:e2e -- --project=webkit
+        env:
+          PLAYWRIGHT_REPORT_DIR: artifacts/reports/webkit
+      - name: Lighthouse - performance, accessibility, best practices and SEO
+        if: ${{ !cancelled() && inputs.weekly && steps.publish.outcome == 'success' }}
+        run: npm run test:lighthouse
+      - name: Lychee - check links and anchors
+        if: ${{ !cancelled() && inputs.weekly && steps.publish.outcome == 'success' }}
+        shell: pwsh
+        run: ./ci/links.ps1
+      - name: Summarise quality checks
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        env:
+          WEEKLY: ${{ inputs.weekly }}
+        run: ./ci/summary.ps1 -Weekly:($env:WEEKLY -eq 'true')
+      - name: Publish quality reports, coverage and diagnostics
+        if: ${{ !cancelled() && hashFiles('artifacts/reports/**') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: quality-reports
+          path: artifacts/reports/
+          retention-days: 7
+      - name: Preserve the tested site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v6
+        with:
+          name: tested-site
+          path: artifacts/publish/wwwroot/
+          if-no-files-found: error
+          retention-days: 1
