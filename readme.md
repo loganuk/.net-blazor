@@ -2,7 +2,7 @@
 
 [Source](https://github.com/loganuk/.net-blazor) · Intended host: `https://test.breffni.co.uk`
 
-A standalone .NET 10 Blazor WebAssembly site about automated delivery. An illustrative checkout follows a discount rule through the software development life cycle, shows the cost of a missed defect and explains when manual testing makes sense. The guide and FAQ are HTML so visitors can read them immediately. Three Razor components run in the browser: a simulated release gate, a WCAG contrast calculator and an estimator for planned user acceptance testing (UAT) and one extra retest. No server, database or account is needed.
+A standalone .NET 10 Blazor WebAssembly site about automated delivery. A checkout follows a discount rule through the software development life cycle, shows the cost of a missed defect and explains when manual testing makes sense. The guide and FAQ are HTML so visitors can read them immediately. Three Razor components run in the browser: a simulated release gate, a WCAG contrast calculator and an estimator for planned user acceptance testing (UAT) and one extra retest. No server, database or account is needed.
 
 The UAT estimator assumes 1–30 business users and 1–10 software engineers attend both sessions at a fixed £45 per person per hour. It values staff time, not guaranteed cash savings.
 
