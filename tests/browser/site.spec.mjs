@@ -83,6 +83,11 @@ test('UAT costs include both groups at a fixed rate across the full staffing ran
 });
 
 test('section links and FAQ work with the keyboard', async ({ page }) => {
+  await page.getByRole('link', { name: 'How we ship this site' }).press('Enter');
+  const delivery = page.getByRole('region', { name: 'How we ship this site' });
+  await expect(delivery.getByRole('heading')).toBeInViewport();
+  await expect(delivery.getByRole('link', { name: 'View pipeline runs' })).toHaveAttribute('href', 'https://github.com/loganuk/.net-blazor/actions');
+  await expect(delivery.getByRole('link', { name: 'View source code' })).toHaveAttribute('href', 'https://github.com/loganuk/.net-blazor');
   await page.getByRole('link', { name: 'See what a bug can cost' }).click();
   await expect(page.locator('#cost h2')).toBeInViewport();
   const example = page.locator('.cost summary');

@@ -1,8 +1,8 @@
 # Proofline
 
-[Source](https://github.com/loganuk/.net-blazor) · Intended host: `https://test.breffni.co.uk`
+[Source](https://github.com/loganuk/.net-blazor) · [Live site](https://test.breffni.co.uk/)
 
-A standalone .NET 10 Blazor WebAssembly site about automated delivery. A checkout follows a discount rule through the software development life cycle, shows the cost of a missed defect and explains when manual testing makes sense. The guide and FAQ are HTML so visitors can read them immediately. Three Razor components run in the browser: a simulated release gate, a WCAG contrast calculator and an estimator for planned user acceptance testing (UAT) and one extra retest. No server, database or account is needed.
+A standalone .NET 10 Blazor WebAssembly guide to automated delivery. Follow a checkout discount from rule to release, explore engineering milestones and see which checks run in [Proofline's pipeline](https://github.com/loganuk/.net-blazor/actions). The status badge tracks pushes to `main`. The guide and FAQ are static HTML. Three Razor components run in the browser: a simulated release gate, a WCAG contrast calculator and an estimator for planned user acceptance testing (UAT) and one extra retest.
 
 The UAT estimator assumes 1–30 business users and 1–10 software engineers attend both sessions at a fixed £45 per person per hour. It values staff time, not guaranteed cash savings.
 
