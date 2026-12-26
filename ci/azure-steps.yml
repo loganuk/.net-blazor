@@ -1,0 +1,45 @@
+parameters:
+  - name: weekly
+    type: boolean
+    default: false
+
+steps:
+  - checkout: self
+    persistCredentials: false
+  - task: UseDotNet@2
+    inputs:
+      packageType: sdk
+      useGlobalJson: true
+  - task: UseNode@1
+    inputs:
+      versionSource: spec
+      version: '26.x'
+  - pwsh: |
+      $weekly = $env:BUILD_REASON -eq 'Schedule' -or $env:WEEKLY -eq 'true'
+      ./ci/verify.ps1 -InstallBrowsers -Weekly:$weekly
+    displayName: Test and audit the published Blazor site
+    env:
+      CI: 'true'
+      WEEKLY: ${{ parameters.weekly }}
+  - task: PublishTestResults@2
+    displayName: Publish xUnit and bUnit results
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: VSTest
+      testResultsFiles: artifacts/reports/dotnet.trx
+      failTaskOnFailedTests: true
+  - task: PublishTestResults@2
+    displayName: Publish Playwright results
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: artifacts/reports/browser.xml
+      failTaskOnFailedTests: true
+  - task: PublishCodeCoverageResults@2
+    condition: succeededOrFailed()
+    inputs:
+      summaryFileLocation: '$(System.DefaultWorkingDirectory)/artifacts/reports/**/coverage.cobertura.xml'
+  - publish: artifacts/reports
+    artifact: quality-reports
+    condition: succeededOrFailed()
+    displayName: Publish quality reports

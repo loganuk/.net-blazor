@@ -1,0 +1,33 @@
+@{
+    var ratio = Contrast.Ratio(background, "#ffffff");
+    var passes = ratio >= 4.5;
+}
+<section class="wrap lab">
+    <div>
+        <p class="kicker">Contrast lab</p>
+        <h2>Can you read that button?</h2>
+        <p>Test white text against a background. WCAG AA requires at least 4.5:1 for normal text. The preview switches to black when white falls short.</p>
+        <label for="colour">Background colour</label>
+        <div class="controls">
+            <input type="color" id="colour" @bind="background" @bind:event="oninput" />
+            <code>@background.ToUpperInvariant()</code>
+            <button type="button" @onclick="ToggleSample">@(passes ? "Try yellow" : "Try blue")</button>
+        </div>
+    </div>
+    <div class="sample">
+        <div class="example" style="background-color:@background;color:@(passes ? "#fff" : "#000")">Pay now <span aria-hidden="true">&rarr;</span></div>
+        <div role="status" aria-atomic="true">
+            <strong>@ratio.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture):1</strong>
+            <p>@(passes ? "White text passes AA." : "White text fails AA. Use black instead.")</p>
+        </div>
+    </div>
+</section>
+
+@code {
+    private string background = "#4338df";
+
+    private void ToggleSample()
+    {
+        background = Contrast.Ratio(background, "#ffffff") >= 4.5 ? "#ffcd56" : "#4338df";
+    }
+}

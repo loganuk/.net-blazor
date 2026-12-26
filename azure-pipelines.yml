@@ -1,0 +1,17 @@
+trigger:
+  branches:
+    include: [main]
+pr: none
+
+schedules:
+  - cron: '37 3 * * 1'
+    displayName: Weekly cross-browser checks
+    branches:
+      include: [main]
+    always: true
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - template: ci/azure-steps.yml

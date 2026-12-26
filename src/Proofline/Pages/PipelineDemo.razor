@@ -1,0 +1,26 @@
+<section class="stage" aria-label="Interactive release example">
+    <div class="console @(broken ? "blocked" : "")">
+        <div class="console-head">
+            <span>Pipeline demo</span>
+            <span class="branch"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="4" r="2" /><circle cx="5" cy="16" r="2" /><circle cx="15" cy="5" r="2" /><path d="M5 6v8m10-7c0 6-10 1-10 7" /></svg>main</span>
+        </div>
+        <div role="status" aria-atomic="true">
+            <h2>@(broken ? "Release blocked" : "Ready to ship")</h2>
+            <p>@(broken ? "The new pay icon has no accessible name." : "The pay button has a name everyone can use.")</p>
+        </div>
+        <ol>
+            <li><span>Build &amp; lint</span>Passed</li>
+            <li><span>Unit tests</span>Passed</li>
+            <li><span>Browser journey</span>Passed</li>
+            <li class="scan"><span>Accessibility</span>@(broken ? "Failed" : "Passed")</li>
+            <li class="deploy"><span>Deploy</span>@(broken ? "Skipped" : "Ready")</li>
+        </ol>
+        <button type="button" @onclick="() => broken = !broken">
+            <span aria-hidden="true">&#8635;</span> @(broken ? "Restore label and retry" : "Try a broken change")
+        </button>
+    </div>
+</section>
+
+@code {
+    private bool broken;
+}

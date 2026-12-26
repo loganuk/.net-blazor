@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proofline | A practical guide to CI/CD</title>
+    <meta name="description" content="See how a checkout bug can cost sales and staff time. Estimate the cost of a UAT retest and learn which checks to automate before release." />
+    <base href="/" />
+    <link rel="preload" id="webassembly" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <script type="importmap"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap topbar" id="top">
+    <a class="brand" href="#top"><img src="mark.svg" width="38" height="38" alt="" />Proofline</a>
+    <nav aria-label="Primary">
+        <a href="#uat">UAT costs</a>
+        <a href="#checks">The checks</a>
+        <a href="#lifecycle">The SDLC</a>
+        <a href="#questions">FAQ</a>
+        <a class="pill" href="#lab">Contrast lab <span aria-hidden="true">&#8599;</span></a>
+    </nav>
+</header>
+<main id="main">
+    <div class="hero wrap">
+        <div>
+            <p class="kicker">Continuous integration &amp; delivery</p>
+            <h1>Ship faster.<br /><em>Break less.</em></h1>
+            <p class="lead">One checkout bug can mean lost sales or hours of retesting. See how automated checks can protect your revenue and your team&rsquo;s time.</p>
+            <a class="button" href="#cost">See what a bug can cost <span aria-hidden="true">&#8595;</span></a>
+        </div>
+        <div id="pipeline">
+            <p class="stage loading" role="status">Loading the pipeline demo&hellip;</p>
+        </div>
+    </div>
+
+    <section id="cost" class="wrap cost" aria-labelledby="cost-title">
+        <div>
+            <p class="kicker">The business case</p>
+            <h2 id="cost-title">One refresh. Two discounts.</h2>
+            <p>A 20% voucher takes a &pound;50 basket down to &pound;40. Imagine the customer refreshes the page and checkout applies the voucher again. They pay &pound;32. You lose &pound;8 on every affected order.</p>
+            <details>
+                <summary>How would a test catch that?</summary>
+                <p>Apply the same voucher twice to a &pound;50 basket. Check that the total stays at &pound;40 after the second attempt. Engineers call this <strong>idempotency</strong>: repeating the request doesn&rsquo;t change the result.</p>
+            </details>
+        </div>
+        <div class="amount">
+            <span>125 affected orders &times; &pound;8</span>
+            <strong>&pound;1,000</strong>
+            <span>in missed revenue in this example</span>
+        </div>
+    </section>
+
+    <section id="uat" class="wrap lab" aria-labelledby="uat-title">
+        <div>
+            <p class="kicker">The cost of user acceptance testing (UAT)</p>
+            <h2 id="uat-title">What if your team catches it first?</h2>
+            <p>You protect the sale. But if a business user spots the double discount during UAT, an engineer has to reproduce it, fix it and bring people back to retest. Finding another slot can delay the release.</p>
+            <p><strong>Automate the repeatable checks.</strong> Before UAT, check that refreshing the basket leaves the total at &pound;40, the pay button works and the receipt matches.</p>
+            <p><strong>Save UAT for business decisions.</strong> Can staff explain the discount and handle a partial refund under the returns policy? A test can check that code follows a rule, but not whether it&rsquo;s the right rule.</p>
+            <p>Avoiding a retest gives people time back, not necessarily cash savings. The estimate covers attendance only, not fixes or test maintenance.</p>
+        </div>
+        <div id="uat-cost" class="sample">
+            <p>Example: six business users and one software engineer at &pound;45 per person per hour cost &pound;630 for two hours of UAT. One extra hour each adds &pound;315, bringing the total to &pound;945.</p>
+        </div>
+    </section>
+
+    <section id="checks" class="section wrap">
+        <p class="kicker">The safety net</p>
+        <h2>One checkout. Three ways to break it.</h2>
+        <p class="intro">Continuous integration (CI) runs checks as developers combine their work. Continuous delivery (CD) keeps the tested build ready to release. Each check answers a different question.</p>
+        <div class="cards">
+            <article>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 13 5 24l11 11m16-22 11 11-11 11M28 7l-8 34" /></svg>
+                <h3>.NET unit tests</h3>
+                <p>Did we charge the right price? An xUnit test runs the .NET discount calculation in isolation. It checks that applying the voucher twice still leaves the total at &pound;40.</p>
+                <code>&pound;50 &minus; 20% = &pound;40</code>
+            </article>
+            <article>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 36H5V7h38v19M5 16h38M11 12h2m3 0h2m7 11 3 19 5-7 7-3z" /></svg>
+                <h3>Playwright browser tests</h3>
+                <p>Can a customer actually pay? Playwright tests checkout from start to finish in a browser. On a mobile screen, it can catch a banner blocking the pay button.</p>
+                <code>Cart &rarr; Pay &rarr; Receipt</code>
+            </article>
+            <article>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="9" r="5" /><path d="m6 16 18 4 18-4M24 20v8m-10 14 10-14 10 14" /></svg>
+                <h3>axe accessibility checks</h3>
+                <p>Can everyone use the pay button? An axe-core scan flags a missing name for screen readers. A separate Playwright test checks that keyboard users can reach and activate it.</p>
+                <code>Tab &rarr; Pay &rarr; Enter</code>
+            </article>
+        </div>
+    </section>
+
+    <div id="lab">
+        <p class="lab wrap loading" role="status">Loading the contrast lab&hellip;</p>
+    </div>
+
+    <section id="lifecycle" class="section wrap lifecycle">
+        <div>
+            <p class="kicker">The software development life cycle (SDLC)</p>
+            <h2>From a promise to a receipt.</h2>
+            <p class="intro">The campaign says &ldquo;20% off, once per order&rdquo;. Here&rsquo;s how the team keeps that promise, even after the next release.</p>
+        </div>
+        <ol>
+            <li>
+                <h3>Plan the rule</h3>
+                <p>Business users, product managers and engineers agree what happens on a refresh, a retry or a second voucher. A worked example settles the price before anyone writes code.</p>
+            </li>
+            <li>
+                <h3>Design for real customers</h3>
+                <p>Show the original price, the discount and the final total. Check contrast, keyboard order and how a screen reader announces the new price while the design is still cheap to change.</p>
+            </li>
+            <li>
+                <h3>Build and test the joins</h3>
+                <p>Unit tests check the maths. An integration test sends the order to a test payment service and checks it receives 4,000 pence. Playwright confirms the receipt shows &pound;40.</p>
+            </li>
+            <li>
+                <h3>Get business sign-off</h3>
+                <p>Once those checks pass, invite the people who handle real orders to try the release. Can they explain the discount and handle a partial refund? That&rsquo;s the point of <a href="#uat">user acceptance testing (UAT)</a>.</p>
+            </li>
+            <li>
+                <h3>Release the build that passed</h3>
+                <p>Stop on a failed payment test. If the checks pass, deploy the tested files without rebuilding them. That removes a chance for a different dependency or setting to slip in.</p>
+            </li>
+            <li>
+                <h3>Watch the outcome</h3>
+                <p>Compare completed checkouts and discount amounts with the previous release. If the error returns, pause the promotion, restore the last working build and turn the incident into a new test.</p>
+            </li>
+        </ol>
+    </section>
+
+    <section id="questions" class="section wrap questions">
+        <div>
+            <p class="kicker">FAQ</p>
+            <h2>Start small.</h2>
+            <p class="intro">Before your next release, pick one bug that reached UAT. Write a test that catches it and run it on every change.</p>
+        </div>
+        <div>
+            <details>
+                <summary>Which test should I write first?</summary>
+                <p>Pick the journey you would least like to break. Automate its happy path in Playwright, then add a unit test for the last bug you fixed.</p>
+            </details>
+            <details>
+                <summary>Why not just test by hand?</summary>
+                <p>A person is good at spotting confusing wording or an unexpected step. Asking them to repeat the same checkout on three browsers for every release takes time away from finding new problems. Automate the repeatable steps and keep people exploring.</p>
+            </details>
+            <details>
+                <summary>How do we stop the same bugs coming back to UAT?</summary>
+                <p>Review each finding with the person who spotted it. If refreshing the basket applied a second discount, write a test that reproduces it before fixing the code. If the team disagreed about the refund amount, agree the rule first. Then add that example to the automated checks for the next release.</p>
+            </details>
+            <details>
+                <summary>When is automation not worth it?</summary>
+                <p>For a throwaway prototype, a quick walkthrough may cost less than maintaining a browser test. For a payment rule that has to hold every day, a small unit test is usually worth keeping. If a test often fails for no good reason, fix it before making every release wait for it.</p>
+            </details>
+            <details>
+                <summary>How do we know it pays for itself?</summary>
+                <p>Before you start, record time spent checking each release, failed orders and support requests per 1,000 checkouts. Compare those figures after several releases. Count the time spent maintaining tests and investigating false alarms, too.</p>
+            </details>
+            <details>
+                <summary>Does every check need to run on every push?</summary>
+                <p>No. Keep the release checks fast. This site runs .NET tests, Chromium and axe before deployment, then schedules Firefox, WebKit, Lighthouse and link checks weekly.</p>
+            </details>
+            <details>
+                <summary>Does a passing scan mean the site is accessible?</summary>
+                <p>No. Automated tools catch common issues. Also try keyboard navigation, high zoom and a screen reader, and test with people who use assistive technology.</p>
+            </details>
+        </div>
+    </section>
+</main>
+<footer class="wrap">
+    <span>Proofline &middot; Built with .NET 10 Blazor</span>
+    <a href="#top">Back to top &uarr;</a>
+</footer>
+<div id="blazor-error-ui" role="alert">
+    Something went wrong. <a href="/" class="reload">Reload Proofline</a>
+</div>
+<script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+</body>
+</html>
